@@ -16,3 +16,6 @@
 ## 2024-07-28 - Dynamic Page Titles for Background Monitoring
 **Learning:** For a dashboard like this, users often have it open in a background tab while doing other work. They shouldn't have to switch tabs just to see if the system is halted or to check their P&L.
 **Action:** When working on dashboards with critical live states (like P&L or system health), dynamically update the `<title>` tag with a high-level summary (e.g. "🚨 HALTED" or "+$1.2K"). This provides ambient awareness and reduces context switching.
+## 2024-08-09 - Consistent Exact Timestamp Tooltips for Data Freshness
+**Learning:** Based on the insight from 2024-05-24 about pairing relative times with absolute timestamp tooltips, the Data Freshness field in the Telemetry section used `FMT_TIME` but lacked an exact timestamp tooltip, unlike the Alerts or Recent Trades sections.
+**Action:** Applied the exact timestamp tooltip with `cursor: help` pattern to the Telemetry Data Freshness display for UI consistency and accessibility.
