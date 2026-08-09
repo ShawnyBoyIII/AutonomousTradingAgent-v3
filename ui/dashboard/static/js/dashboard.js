@@ -716,8 +716,11 @@
     const regimeEl = $("telemetryRegime");
 
     if (partial && partial.portfolio) {
-      setValue(freshEl, FMT_TIME(partial.portfolio.timestamp));
-      STATE.lastUpdate = partial.portfolio.timestamp;
+      const ts = partial.portfolio.timestamp;
+      const exactTime = FMT_EXACT(ts);
+      const whenHtml = `<span tabindex="0" aria-label="Exact time: ${escapeHTML(exactTime)}" title="${escapeHTML(exactTime)}" style="cursor: help;">${escapeHTML(FMT_TIME(ts))}</span>`;
+      setValue(freshEl, whenHtml, { html: true });
+      STATE.lastUpdate = ts;
     }
     if (lastEl) {
       // last fill is computed from trades list; updated by renderTrades()
