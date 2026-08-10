@@ -16,3 +16,6 @@
 ## 2024-07-28 - Dynamic Page Titles for Background Monitoring
 **Learning:** For a dashboard like this, users often have it open in a background tab while doing other work. They shouldn't have to switch tabs just to see if the system is halted or to check their P&L.
 **Action:** When working on dashboards with critical live states (like P&L or system health), dynamically update the `<title>` tag with a high-level summary (e.g. "🚨 HALTED" or "+$1.2K"). This provides ambient awareness and reduces context switching.
+## 2026-08-10 - Dashboard Polling Elements Focus Loss Regression
+**Learning:** Found that when a UI element like the engine telemetry heartbeat updates via a polling interval (e.g., every 5s), updating it by injecting a new `<span>` via `setValue({ html: true })` causes the DOM node to be destroyed and recreated. If a screen reader or keyboard user had focus on that element, they instantly lose focus (defaulting to the `body` tag), breaking accessibility severely.
+**Action:** In vanilla JS dashboards polling logic, always update the text (`setValue`) and attributes (`setAttr`) of the *existing* static container DOM element directly rather than generating new inner HTML, ensuring focus state is preserved seamlessly.
