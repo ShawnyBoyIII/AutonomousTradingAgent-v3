@@ -767,12 +767,26 @@
       const last = trades[0];
       const when = FMT_RELATIVE(last.timestamp);
       const exactTime = FMT_EXACT(last.timestamp);
-      const whenHtml = `<span tabindex="0" aria-label="Exact time: ${escapeHTML(exactTime)}" title="${escapeHTML(exactTime)}" style="cursor: help;">${escapeHTML(when)}</span>`;
-      const side = escapeHTML(last.side || "?");
-      const sym  = escapeHTML(last.symbol || "—");
+      const side = (last.side || "?");
+      const sym  = (last.symbol || "—");
       const qty  = fmtInt(last.quantity);
       const px   = fmtUSD(last.price);
-      setValue($("telemetryLastFill"), `${side} ${sym} ${qty}@${px} · ${whenHtml}`, { html: true });
+
+      setValue($("telemetryLastFillText"), `${side} ${sym} ${qty}@${px} · `);
+
+      const timeEl = $("telemetryLastFillTime");
+      if (timeEl) {
+        setValue(timeEl, when);
+        setAttr(timeEl, "aria-label", `Exact time: ${exactTime}`);
+        setAttr(timeEl, "title", exactTime);
+        timeEl.style.display = "inline";
+      }
+    } else {
+      setValue($("telemetryLastFillText"), "—");
+      const timeEl = $("telemetryLastFillTime");
+      if (timeEl) {
+        timeEl.style.display = "none";
+      }
     }
 
     if (!trades.length) {
