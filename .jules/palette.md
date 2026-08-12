@@ -16,3 +16,6 @@
 ## 2024-07-28 - Dynamic Page Titles for Background Monitoring
 **Learning:** For a dashboard like this, users often have it open in a background tab while doing other work. They shouldn't have to switch tabs just to see if the system is halted or to check their P&L.
 **Action:** When working on dashboards with critical live states (like P&L or system health), dynamically update the `<title>` tag with a high-level summary (e.g. "🚨 HALTED" or "+$1.2K"). This provides ambient awareness and reduces context switching.
+## 2026-08-12 - Prevent Focus Stealing in Polled Components
+**Learning:** Found that keyboard focus was being lost when polling timers updated UI elements containing interactive sub-elements (like elements with `tabindex="0"` for tooltips). Using `.innerHTML` (e.g., via `setValue(..., { html: true })`) removes and recreates DOM nodes, which causes screen readers to lose context and keyboard focus to jump unexpectedly.
+**Action:** Prevent focus-stealing regressions by splitting frequently updating parent elements into static and dynamic child elements. Update attributes and text content directly with `setAttr` and `setValue` on the persistent DOM nodes instead of indiscriminately shifting focus to parent containers or recreating nodes.
