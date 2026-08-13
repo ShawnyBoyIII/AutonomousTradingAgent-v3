@@ -15,3 +15,7 @@
 ## 2026-08-03 - [Pandas .iloc inside Nested Backtest Loops]
 **Learning:** Using `.iloc` inside nested loops over dataframes (like the daily simulation loop in backtest runners) introduces severe overhead because it forces pandas to instantiate Series objects repeatedly. Moving data access to pre-extracted numpy arrays drops loop execution time by over 98% (from ~0.50s to ~0.007s).
 **Action:** When writing or optimizing nested loops over dataframes in python, extract columns into numpy arrays via `.to_numpy(dtype=float)` before the outer loop and use simple list/array indexing.
+
+## 2024-08-13 - [Optimize DataFrame Timestamp Matching]
+**Learning:** Sequential element-wise comparisons using `.iloc` in loops (e.g., `intraday["timestamp"].iloc[i] == daily["timestamp"].iloc[i]`) on large Pandas DataFrames are significantly slower than extracting the underlying NumPy arrays with `.to_numpy()` and performing vectorized operations.
+**Action:** Always extract the underlying NumPy arrays using `.to_numpy()` before doing element-wise logic or iteration over Pandas DataFrames to avoid severe performance bottlenecks.

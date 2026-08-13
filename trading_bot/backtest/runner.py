@@ -148,10 +148,11 @@ def run_backtest(
                 logger.info("Note: Using daily bars for %s (intraday unavailable)", symbol)
         
         # Detect daily mode: when intraday is same frequency as daily
-        daily_mode = len(intraday_frame) == len(daily_frame) and all(
-            intraday_frame["timestamp"].iloc[i] == daily_frame["timestamp"].iloc[i]
-            for i in range(min(len(intraday_frame), len(daily_frame)))
-        ) if not intraday_frame.empty and not daily_frame.empty else False
+        # Performance: Use vectorized .to_numpy() comparison instead of slow element-wise .iloc iteration
+        if intraday_frame.empty or daily_frame.empty or len(intraday_frame) != len(daily_frame):
+            daily_mode = False
+        else:
+            daily_mode = bool((intraday_frame["timestamp"].to_numpy() == daily_frame["timestamp"].to_numpy()).all())
         
         daily_frame = add_all_features(
             daily_frame,
