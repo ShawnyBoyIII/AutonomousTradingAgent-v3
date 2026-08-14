@@ -255,12 +255,14 @@ class PortfolioLedger:
         with self._connect() as conn:
             table_info = conn.execute("PRAGMA table_info(orders)").fetchall()
             has_tag = any(r[1] == "strategy_tag" for r in table_info)
-            cols = "id, ticker, side, quantity, fill_price, fees, filled_at, pnl"
             if has_tag:
-                cols += ", strategy_tag"
-            rows = conn.execute(
-                f"SELECT {cols} FROM orders ORDER BY filled_at ASC, id ASC"
-            ).fetchall()
+                rows = conn.execute(
+                    "SELECT id, ticker, side, quantity, fill_price, fees, filled_at, pnl, strategy_tag FROM orders ORDER BY filled_at ASC, id ASC"
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT id, ticker, side, quantity, fill_price, fees, filled_at, pnl FROM orders ORDER BY filled_at ASC, id ASC"
+                ).fetchall()
 
         results = []
         for row in rows:
