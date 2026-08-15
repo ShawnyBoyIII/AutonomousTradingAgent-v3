@@ -740,7 +740,22 @@
   function tickHeartbeat() {
     if (!STATE.lastUpdate) return;
     const elapsed = Math.max(0, Math.floor((Date.now() - new Date(STATE.lastUpdate).getTime()) / 1000));
-    setValue($("telemetryHeartbeat"), elapsed + " s ago");
+    const el = $("telemetryHeartbeat");
+    setValue(el, elapsed + " s ago");
+
+    if (el) {
+      const exactTime = FMT_EXACT(STATE.lastUpdate);
+      if (el.getAttribute("title") !== exactTime) {
+        setAttr(el, "aria-label", `Exact time: ${exactTime}`);
+        setAttr(el, "title", exactTime);
+      }
+      if (el.getAttribute("tabindex") !== "0") {
+        setAttr(el, "tabindex", "0");
+      }
+      if (el.style.cursor !== "help") {
+        el.style.cursor = "help";
+      }
+    }
   }
 
   // -------------------------------------------------------------

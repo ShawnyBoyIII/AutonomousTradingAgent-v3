@@ -16,3 +16,6 @@
 ## 2024-07-28 - Dynamic Page Titles for Background Monitoring
 **Learning:** For a dashboard like this, users often have it open in a background tab while doing other work. They shouldn't have to switch tabs just to see if the system is halted or to check their P&L.
 **Action:** When working on dashboards with critical live states (like P&L or system health), dynamically update the `<title>` tag with a high-level summary (e.g. "🚨 HALTED" or "+$1.2K"). This provides ambient awareness and reduces context switching.
+## 2026-08-15 - Managing Keyboard Focus on Polling Elements
+**Learning:** Found that using `setValue(el, value, { html: true })` on frequently updating UI elements (like the telemetry heartbeat) completely replaces the DOM element on every tick. This causes any user currently hovering or focusing that element to lose their focus state, leading to a frustrating experience.
+**Action:** When updating high-frequency polling elements that users may interact with or inspect, modify their attributes (e.g. `setAttr`, `.style`) and `textContent` directly rather than replacing their HTML, preserving their DOM identity and any active focus or hover states.
