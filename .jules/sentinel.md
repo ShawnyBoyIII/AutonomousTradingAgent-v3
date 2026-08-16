@@ -12,3 +12,7 @@
 **Vulnerability:** Used f-strings for string interpolation with table names inside `cur.execute()` calls in `trading_bot/cli/app.py`.
 **Learning:** Table names and column names in SQL cannot be parameterized using standard placeholders like `?` or `%s`. Therefore, when they must be dynamically specified, standard static security analysis tools (like Bandit) flag f-strings as potential SQL injection vulnerabilities if the input was hypothetically attacker-controlled.
 **Prevention:** Always use an explicit allowlist and literal string queries inside `if/elif` blocks instead of f-strings for SQL operations requiring dynamic table or column names.
+## 2024-05-30 - [Fix SQL Injection Risk in DB Queries]
+**Vulnerability:** A static security scan using Bandit reported a Medium severity issue (B608) involving a potential SQL injection vector due to dynamically constructing a `SELECT` query using string interpolation (`f"SELECT {cols} FROM orders..."`).
+**Learning:** Although `cols` was generated safely via `PRAGMA table_info`, employing f-strings in `conn.execute()` goes against standard security best practices because it introduces the risk of future modifications exposing an injection vulnerability if inputs become user-controlled.
+**Prevention:** Avoid string interpolation and f-strings inside `conn.execute()`. Always use static, hardcoded SQL strings, and parameterize any variable values. If schemas are dynamic (like varying columns), use explicit `if/elif` blocks to cover the specific hardcoded SQL branches.
