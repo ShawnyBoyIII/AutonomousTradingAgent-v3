@@ -740,7 +740,17 @@
   function tickHeartbeat() {
     if (!STATE.lastUpdate) return;
     const elapsed = Math.max(0, Math.floor((Date.now() - new Date(STATE.lastUpdate).getTime()) / 1000));
-    setValue($("telemetryHeartbeat"), elapsed + " s ago");
+    const exactTime = FMT_EXACT(STATE.lastUpdate);
+    const el = $("telemetryHeartbeat");
+    if (!el) return;
+
+    setValue(el, elapsed + " s ago");
+    setAttr(el, "tabindex", "0");
+    setAttr(el, "aria-label", "Exact time: " + exactTime);
+    setAttr(el, "title", exactTime);
+    if (el.style.cursor !== "help") {
+      el.style.cursor = "help";
+    }
   }
 
   // -------------------------------------------------------------
