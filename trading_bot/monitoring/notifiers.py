@@ -66,6 +66,11 @@ class WebhookNotifier:
         """Post payload to webhook URL."""
         if self.webhook_url is None:
             return False
+
+        # Enforce HTTP/HTTPS to prevent SSRF or local file read (e.g. file:// scheme)
+        if not self.webhook_url.startswith(("http://", "https://")):
+            return False
+
         try:
             data = json.dumps(payload).encode("utf-8")
             headers = {
@@ -79,7 +84,7 @@ class WebhookNotifier:
                 method="POST",
             )
 
-            with urlopen(request, timeout=10) as response:
+            with urlopen(request, timeout=10) as response:  # noqa: S310 - scheme validated above
                 return response.status in (200, 201, 204)
         except (HTTPError, URLError, TimeoutError):
             return False

@@ -12,3 +12,11 @@
 **Vulnerability:** Used f-strings for string interpolation with table names inside `cur.execute()` calls in `trading_bot/cli/app.py`.
 **Learning:** Table names and column names in SQL cannot be parameterized using standard placeholders like `?` or `%s`. Therefore, when they must be dynamically specified, standard static security analysis tools (like Bandit) flag f-strings as potential SQL injection vulnerabilities if the input was hypothetically attacker-controlled.
 **Prevention:** Always use an explicit allowlist and literal string queries inside `if/elif` blocks instead of f-strings for SQL operations requiring dynamic table or column names.
+## 2026-08-04 - Prevent SSRF in Webhook Notifiers
+**Vulnerability:** Used  in  without validating the URL scheme, which allows  or custom protocol access (B310).
+**Learning:** Generic webhook handlers that accept URLs must strictly validate the protocol before making network requests to prevent Server-Side Request Forgery (SSRF) and local file read vulnerabilities.
+**Prevention:** Explicitly enforce HTTP/HTTPS schemes (e.g., ) before calling .
+## 2026-08-04 - Prevent SSRF in Webhook Notifiers
+**Vulnerability:** Used `urllib.request.urlopen` in `trading_bot/monitoring/notifiers.py` without validating the URL scheme, which allows `file://` or custom protocol access (B310).
+**Learning:** Generic webhook handlers that accept URLs must strictly validate the protocol before making network requests to prevent Server-Side Request Forgery (SSRF) and local file read vulnerabilities.
+**Prevention:** Explicitly enforce HTTP/HTTPS schemes (e.g., `startswith(("http://", "https://"))`) before calling `urlopen`.
